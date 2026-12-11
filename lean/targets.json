@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-052908-7EC6-IndependencePolynomialAntichainsOfEqualOrderTrees",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $k$, is there a positive integer $n$ and a family of trees $T_1,\\ldots,T_k$, each with exactly $n$ vertices, such that for all distinct indices $i$ and $j$, neither $T_i\\preceq T_j$ nor $T_j\\preceq T_i$ holds?",
+          "title": "Arbitrarily large antichains of equal-order trees in the independence polynomial order",
+          "value": "Determines whether the widths of the independence polynomial orders on trees are unbounded as the common number of vertices varies."
+        },
+        "zh": {
+          "statement": "对每个正整数 $k$，是否存在正整数 $n$ 和一族树 $T_1,\\ldots,T_k$，使每棵树都恰有 $n$ 个顶点，且对任意不同的下标 $i$ 和 $j$，$T_i\\preceq T_j$ 与 $T_j\\preceq T_i$ 均不成立？",
+          "title": "独立多项式序下任意大的同阶树反链",
+          "value": "判定当共同的顶点数变化时，同阶树的独立多项式偏序的宽度是否无界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Iain Beaton",
+          "Ben Cameron"
+        ],
+        "locator": "Question Five point Three in the conclusion, on printed page twenty-three.",
+        "path": "README.md",
+        "prior_credit": "Iain Beaton and Ben Cameron posed the question and proved the existence of incomparable pairs at infinitely many orders in Theorem Four point Six. The order is due to Péter Csikvári, as credited in their introduction.",
+        "revision": "b5686d99bdc9ca489d15097af27960dc81f3557a",
+        "sha256": "635c75c9ce2fbe4dea9107c2419f70f6b5ed7a0a5c34bb772989e1cbb3668052"
+      },
+      "state": "preparing",
+      "target_digest": "246c7d1b082b227c6016925c97d30c8a98fecb5364a9f8ac7eba25acaa2515c9"
+    }
+  }
 }
