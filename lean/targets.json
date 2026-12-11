@@ -24,6 +24,30 @@
           "value": "判定当共同的顶点数变化时，同阶树的独立多项式偏序的宽度是否无界。"
         }
       },
+      "review": {
+        "boundary_cases": "A one-element family has a vacuous pair condition and still needs a nonempty tree and a greatest real zero. The closed comparison interval includes both the second tree’s greatest real zero and zero. The empty independent set contributes one.",
+        "correspondence": {
+          "conclusion": "Every distinct pair of indices has both weak comparisons false. The universal quantifier over ordered pairs in Lean includes both orientations.",
+          "correspondence": "Relabelling the vertex sets by a common finite type preserves all independent set cardinalities and zeros. Equal independence polynomials yield mutually comparable representatives, so the pair condition selects distinct equivalence classes and expresses their antichain property.",
+          "definitions": "Pages 2 and 3 give the independent set counting polynomial, the greatest real zero and the order on independence equivalence classes. Lean evaluates the polynomial by summing a monomial for each independent vertex subset, then selects the greatest real zero of each tree.",
+          "hypotheses": "Graphs are finite, simple and undirected. Each member is a nonempty connected acyclic graph on a common positive number of vertices chosen after the requested positive family size.",
+          "reviewer": "site-review-U1BVD-ABJTZynUulseSfcyjs9V1wnlWIuRrYryTqsGY",
+          "scope": "This is the full Question 5.3. Theorem 4.6 supplies size two at each of infinitely many orders. Questions 5.1 and 5.2 and Conjecture 5.5 pose other problems in the conclusion.",
+          "source_statement": "Question 5.3 on printed page 23 of Beaton and Cameron, arXiv:2006.05511v2, asks whether there can be arbitrarily large antichains in the independence polynomial order among trees of equal order."
+        },
+        "dependencies": "The target imports Mathlib and uses finite powersets, cardinalities, simple graphs, the tree predicate, the greatest-element predicate and closed real intervals. The source gives existence of the negative greatest real independence root for nonempty trees on page 2.",
+        "domains": "The family size and common vertex count are positive natural numbers. Indices range over the finite type of the requested size, vertices over the finite type of the chosen order, and zeros and evaluation points over the reals.",
+        "evidence": {
+          "audit_sha256": "3b1f1e70bdcbf330ecd7b21f79ee7639651c83852b728066705997d79f760f7e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "290fa9f3c0eed947b168abbcd3ffe8ee1e8d580770fa752223563d16a4e33318"
+        },
+        "nonvacuity": "At each positive size the witness must supply actual trees and their greatest zeros. From size two onward each ordered pair of distinct indices imposes a failed inequality over the specified closed interval.",
+        "preparer": "site-publication-b5686d99bdc9ca489d15097af27960dc81f3557a",
+        "reviewer": "site-review-U1BVD-ABJTZynUulseSfcyjs9V1wnlWIuRrYryTqsGY",
+        "source_sha256": "635c75c9ce2fbe4dea9107c2419f70f6b5ed7a0a5c34bb772989e1cbb3668052",
+        "target_digest": "246c7d1b082b227c6016925c97d30c8a98fecb5364a9f8ac7eba25acaa2515c9"
+      },
       "source": {
         "authors": [
           "Iain Beaton",
@@ -35,7 +59,7 @@
         "revision": "b5686d99bdc9ca489d15097af27960dc81f3557a",
         "sha256": "635c75c9ce2fbe4dea9107c2419f70f6b5ed7a0a5c34bb772989e1cbb3668052"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "246c7d1b082b227c6016925c97d30c8a98fecb5364a9f8ac7eba25acaa2515c9"
     }
   }
