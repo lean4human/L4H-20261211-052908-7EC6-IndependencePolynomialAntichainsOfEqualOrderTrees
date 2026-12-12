@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $k$, is there a positive integer $n$ and a family of trees $T_1,\\ldots,T_k$, each with exactly $n$ vertices",
+      "id": "arbitrarily-large-common-order",
+      "lean_fragment": "  ∀ k : ℕ, 0 < k →\n    ∃ n : ℕ, 0 < n ∧\n      ∃ (trees : Fin k → SimpleGraph (Fin n)) (greatestRoot : Fin k → ℝ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All graphs are finite, simple and undirected. A tree is a nonempty connected acyclic graph.",
+      "id": "finite-simple-undirected-trees",
+      "lean_fragment": "  ∀ k : ℕ, 0 < k →\n    ∃ n : ℕ, 0 < n ∧\n      ∃ (trees : Fin k → SimpleGraph (Fin n)) (greatestRoot : Fin k → ℝ),\n        (∀ i : Fin k,\n          (trees i).IsTree ∧\n          IsGreatest {x : ℝ | independenceEval (trees i) x = 0} (greatestRoot i)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a tree $G$, let $\\mathcal{I}(G)$ be the family of its independent vertex sets, including the empty set, and define its independence polynomial by $I(G,x)=\\sum_{S\\in\\mathcal{I}(G)}x^{|S|}$.",
+      "id": "independent-set-polynomial",
+      "lean_fragment": "  let independenceEval {n : ℕ} (G : SimpleGraph (Fin n)) (x : ℝ) : ℝ :=\n    Finset.sum ((Finset.univ : Finset (Fin n)).powerset) fun vertices =>\n      let independent : Prop := ∀ u ∈ vertices, ∀ v ∈ vertices, ¬ G.Adj u v\n      @ite ℝ independent (Classical.propDecidable independent) (x ^ vertices.card) 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\xi(G)$ for its largest real zero.",
+      "id": "greatest-real-zero",
+      "lean_fragment": "      ∃ (trees : Fin k → SimpleGraph (Fin n)) (greatestRoot : Fin k → ℝ),\n        (∀ i : Fin k,\n          (trees i).IsTree ∧\n          IsGreatest {x : ℝ | independenceEval (trees i) x = 0} (greatestRoot i)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For trees $H$ and $G$, define $H\\preceq G$ to mean that $I(H,x)\\ge I(G,x)$ for every real $x\\in[\\xi(G),0]$.",
+      "id": "closed-order-comparison",
+      "lean_fragment": "        ∀ i j : Fin k, i ≠ j →\n          ¬ (∀ x ∈ Set.Icc (greatestRoot j) (0 : ℝ),\n            independenceEval (trees j) x ≤ independenceEval (trees i) x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for all distinct indices $i$ and $j$, neither $T_i\\preceq T_j$ nor $T_j\\preceq T_i$ holds?",
+      "id": "pairwise-incomparable-classes",
+      "lean_fragment": "        ∀ i j : Fin k, i ≠ j →\n          ¬ (∀ x ∈ Set.Icc (greatestRoot j) (0 : ℝ),\n            independenceEval (trees j) x ≤ independenceEval (trees i) x)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b5686d99bdc9ca489d15097af27960dc81f3557a",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement asks for every positive requested family size whether some common positive vertex count admits that many trees whose independence equivalence classes form an antichain. It computes the polynomial from independent vertex sets and expresses both comparison failures using the greatest real zeros of the individual trees.",
+      "credit": "Iain Beaton and Ben Cameron posed Question Five point Three in the conclusion of the second arXiv version and proved the incomparable pair result in Theorem Four point Six. Péter Csikvári introduced the order and established its partial order on independence equivalence classes as cited in the introduction. The independence polynomial is credited there to Gutman and Harary.",
+      "motivation": "The independence polynomial order distinguishes graphs using the values of their polynomials on intervals determined by their greatest real zeros. Beaton and Cameron found incomparable pairs of trees at infinitely many orders. The question asks how large a family of mutually incomparable trees can be when all of its members have the same number of vertices.",
+      "statement": "For every positive integer $k$, is there a positive integer $n$ and a family of trees $T_1,\\ldots,T_k$, each with exactly $n$ vertices, such that for all distinct indices $i$ and $j$, neither $T_i\\preceq T_j$ nor $T_j\\preceq T_i$ holds?",
+      "title": "Arbitrarily large antichains of equal-order trees in the independence polynomial order"
+    },
+    "zh": {
+      "contribution": "形式化目标要求对每个正的树族大小，选取一个共同的正顶点数，并给出指定数量的树，使其独立等价类构成反链。目标用独立顶点集计算多项式，并利用各树的最大实零点表达两个方向的比较都失败。",
+      "credit": "伊恩·比顿与本·卡梅伦在预印本第二版的结论中提出问题五点三，并在定理四点六证明不可比树对的存在。引言将比较关系及其在独立等价类上的偏序性质归于彼得·奇克瓦里，将独立多项式的引入归于古特曼与哈拉里。",
+      "motivation": "独立多项式序在由最大实零点确定的区间上比较多项式的取值。比顿与卡梅伦已在无穷多个阶数上找到不可比树对。本题询问，在每族树的顶点数相同的条件下，两两不可比的树族能否任意大。",
+      "statement": "对每个正整数 $k$，是否存在正整数 $n$ 和一族树 $T_1,\\ldots,T_k$，使每棵树都恰有 $n$ 个顶点，且对任意不同的下标 $i$ 和 $j$，$T_i\\preceq T_j$ 与 $T_j\\preceq T_i$ 均不成立？",
+      "title": "独立多项式序下任意大的同阶树反链"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-052908-7EC6-IndependencePolynomialAntichainsOfEqualOrderTrees",
+  "review_scope": {
+    "boundary_cases": "A one-element family has a vacuous pair condition and still needs a nonempty tree and a greatest real zero. The closed comparison interval includes both the second tree’s greatest real zero and zero. The empty independent set contributes one.",
+    "correspondence": {
+      "conclusion": "Every distinct pair of indices has both weak comparisons false. The universal quantifier over ordered pairs in Lean includes both orientations.",
+      "correspondence": "Relabelling the vertex sets by a common finite type preserves all independent set cardinalities and zeros. Equal independence polynomials yield mutually comparable representatives, so the pair condition selects distinct equivalence classes and expresses their antichain property.",
+      "definitions": "Pages 2 and 3 give the independent set counting polynomial, the greatest real zero and the order on independence equivalence classes. Lean evaluates the polynomial by summing a monomial for each independent vertex subset, then selects the greatest real zero of each tree.",
+      "hypotheses": "Graphs are finite, simple and undirected. Each member is a nonempty connected acyclic graph on a common positive number of vertices chosen after the requested positive family size.",
+      "reviewer": "site-review-U1BVD-ABJTZynUulseSfcyjs9V1wnlWIuRrYryTqsGY",
+      "scope": "This is the full Question 5.3. Theorem 4.6 supplies size two at each of infinitely many orders. Questions 5.1 and 5.2 and Conjecture 5.5 pose other problems in the conclusion.",
+      "source_statement": "Question 5.3 on printed page 23 of Beaton and Cameron, arXiv:2006.05511v2, asks whether there can be arbitrarily large antichains in the independence polynomial order among trees of equal order."
+    },
+    "dependencies": "The target imports Mathlib and uses finite powersets, cardinalities, simple graphs, the tree predicate, the greatest-element predicate and closed real intervals. The source gives existence of the negative greatest real independence root for nonempty trees on page 2.",
+    "domains": "The family size and common vertex count are positive natural numbers. Indices range over the finite type of the requested size, vertices over the finite type of the chosen order, and zeros and evaluation points over the reals.",
+    "nonvacuity": "At each positive size the witness must supply actual trees and their greatest zeros. From size two onward each ordered pair of distinct indices imposes a failed inequality over the specified closed interval.",
+    "preparer": "site-publication-b5686d99bdc9ca489d15097af27960dc81f3557a",
+    "reviewer": "site-review-U1BVD-ABJTZynUulseSfcyjs9V1wnlWIuRrYryTqsGY",
+    "source_sha256": "635c75c9ce2fbe4dea9107c2419f70f6b5ed7a0a5c34bb772989e1cbb3668052",
+    "target_digest": "246c7d1b082b227c6016925c97d30c8a98fecb5364a9f8ac7eba25acaa2515c9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Iain Beaton",
+      "Ben Cameron"
+    ],
+    "locator": "Question Five point Three in the conclusion, on printed page twenty-three.",
+    "path": "README.md",
+    "prior_credit": "Iain Beaton and Ben Cameron posed the question and proved the existence of incomparable pairs at infinitely many orders in Theorem Four point Six. The order is due to Péter Csikvári, as credited in their introduction.",
+    "revision": "b5686d99bdc9ca489d15097af27960dc81f3557a",
+    "sha256": "635c75c9ce2fbe4dea9107c2419f70f6b5ed7a0a5c34bb772989e1cbb3668052"
+  },
+  "source_digest": "635c75c9ce2fbe4dea9107c2419f70f6b5ed7a0a5c34bb772989e1cbb3668052",
+  "sources": {
+    "README.md": {
+      "sha256": "635c75c9ce2fbe4dea9107c2419f70f6b5ed7a0a5c34bb772989e1cbb3668052"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let independenceEval {n : ℕ} (G : SimpleGraph (Fin n)) (x : ℝ) : ℝ :=\n    Finset.sum ((Finset.univ : Finset (Fin n)).powerset) fun vertices =>\n      let independent : Prop := ∀ u ∈ vertices, ∀ v ∈ vertices, ¬ G.Adj u v\n      @ite ℝ independent (Classical.propDecidable independent) (x ^ vertices.card) 0\n  ∀ k : ℕ, 0 < k →\n    ∃ n : ℕ, 0 < n ∧\n      ∃ (trees : Fin k → SimpleGraph (Fin n)) (greatestRoot : Fin k → ℝ),\n        (∀ i : Fin k,\n          (trees i).IsTree ∧\n          IsGreatest {x : ℝ | independenceEval (trees i) x = 0} (greatestRoot i)) ∧\n        ∀ i j : Fin k, i ≠ j →\n          ¬ (∀ x ∈ Set.Icc (greatestRoot j) (0 : ℝ),\n            independenceEval (trees j) x ≤ independenceEval (trees i) x)\n",
+    "state": "preparing",
+    "target_digest": "246c7d1b082b227c6016925c97d30c8a98fecb5364a9f8ac7eba25acaa2515c9"
+  },
+  "target_id": "proposition"
+}

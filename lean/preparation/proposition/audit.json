@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Size zero is outside the question. Size one retains the requirements for a tree even though there are no distinct indices.",
+      "clause": "arbitrarily-large-common-order",
+      "conclusion": "For each requested size the goal demands a family on a single common vertex type which may depend on that size.",
+      "definitions": "Fin k supplies exactly the requested number of indices and Fin n supplies exactly the common number of vertices.",
+      "dependencies": "Independent sets correspond under a relabelling by Fin n and their cardinalities are preserved, so each finite tree of the chosen order can be represented.",
+      "hypotheses": "The positive family size is the antecedent, and positivity of the common vertex count is required within the witness.",
+      "nonvacuity": "The witness for each positive size contains a graph at every index, and the clauses below require each to be a tree.",
+      "quantifiers": "The universal quantifier over natural family sizes precedes the existential quantifier over the positive common vertex count.",
+      "scope_and_credit": "Beaton and Cameron ask for arbitrarily large antichains in Question 5.3. Taking a subset of a larger antichain gives the formulation with exactly the requested size.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A single vertex with no edges is permitted. The explicit positive vertex count excludes the empty graph.",
+      "clause": "finite-simple-undirected-trees",
+      "conclusion": "Every witness at an index represents a nonempty finite simple undirected tree of the chosen order.",
+      "definitions": "SimpleGraph provides a symmetric loopless adjacency relation, and IsTree supplies connectedness and acyclicity.",
+      "dependencies": "Mathlib supplies the simple graph and tree predicates and natural-number-indexed finite vertex and family types.",
+      "hypotheses": "The vertex set Fin n is finite and nonempty by positive n, and all family members are graphs on this set.",
+      "nonvacuity": "Each index requires an actual graph satisfying IsTree. Supplying a graph on the correct vertex type alone does not satisfy the condition.",
+      "quantifiers": "The common order is chosen once for the family, and the tree condition is required at every index of that family.",
+      "scope_and_credit": "The assumptions on graphs are in the introduction on page 2. Question 5.3 restricts the witnesses to equal-order trees.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset passes the independence test and contributes the constant one, including at zero. Nonindependent subsets contribute zero.",
+      "clause": "independent-set-polynomial",
+      "conclusion": "Collecting the summed monomials by their exponents gives the independent set counts used as coefficients on page 2.",
+      "definitions": "The monomial for a subset has exponent its cardinality. The conditional includes that term exactly when all its vertices are pairwise nonadjacent.",
+      "dependencies": "Mathlib supplies finite powersets, sums, natural powers and decidability for the proposition used in the conditional.",
+      "hypotheses": "The vertex type is finite and adjacency is irreflexive, so the all-pairs condition permits a vertex to be compared to itself.",
+      "nonvacuity": "The powerset enumeration includes every independent subset exactly once, with each singleton contributing to the linear term.",
+      "quantifiers": "The sum ranges over all subsets of the finite vertex set, and independence checks every pair of vertices within each subset.",
+      "scope_and_credit": "The source on page 2 defines the polynomial by counts and credits Gutman and Harary with its introduction. The frozen sum is the same polynomial evaluated at a real argument.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A tie between descriptions of the greatest real zero gives the same real value by antisymmetry. The nonempty graph root lies below zero.",
+      "clause": "greatest-real-zero",
+      "conclusion": "The selected value at each index is the largest real zero of that tree’s polynomial, which is used in the comparison interval.",
+      "definitions": "IsGreatest requires the proposed real value to belong to the zero set and to be an upper bound of that set.",
+      "dependencies": "The source on page 2 cites Csikvári for the independence root of smallest modulus being real and negative and identifies it as the greatest real zero.",
+      "hypotheses": "The zero set uses the independent set polynomial of the selected tree and ranges over all real arguments.",
+      "nonvacuity": "The membership half of IsGreatest forces an actual zero, so arbitrary lower endpoints cannot be chosen for the comparisons.",
+      "quantifiers": "A real-valued root function is selected with the family, and its required greatest-zero property is checked for every tree index.",
+      "scope_and_credit": "This clause formalizes the root convention in the introduction. Its use in the tree antichain is part of the source definition of the order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The left endpoint is included and can affect a comparison. At the common right endpoint zero both polynomial values are one.",
+      "clause": "closed-order-comparison",
+      "conclusion": "The inequality with the second polynomial on the left and the first on the right is precisely the first tree being below the second in the source order.",
+      "definitions": "Set.Icc uses the second tree’s greatest real zero as the left endpoint and zero as the right endpoint.",
+      "dependencies": "The clause uses the independently defined polynomial evaluation, the supplied greatest real zero and the closed interval predicate from Mathlib.",
+      "hypotheses": "The two graphs at the given distinct indices are trees, and the second index has the greatest-zero certificate furnished above.",
+      "nonvacuity": "The second tree’s greatest root is negative, giving a nonempty comparison interval. The outer negation requires the universal inequality to fail.",
+      "quantifiers": "For a fixed ordered pair, the negated universal comparison quantifies over every real point in the second tree’s interval.",
+      "scope_and_credit": "Page 3 defines the direction and interval of Csikvári’s order. The weak inequality is essential because the question concerns incomparability in that order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The side condition excludes a self-comparison. The pair requirement is vacuous at size one while the family and root conditions still apply.",
+      "clause": "pairwise-incomparable-classes",
+      "conclusion": "Both failures together give a genuine antichain of the requested size in the induced order on tree equivalence classes.",
+      "definitions": "Two trees with equal independence polynomials have the same greatest real zero and are comparable in both directions, so these conditions select distinct independence equivalence classes.",
+      "dependencies": "The order only depends on the polynomial and its greatest real zero. Thus choosing representatives of the independence equivalence classes preserves both comparisons.",
+      "hypotheses": "Each pair consists of two distinct indices in the same equal-order family. The separate tree and root requirements apply to each graph.",
+      "nonvacuity": "From size two onward the conclusion requires a comparison failure in each orientation. Labelling the same tree twice cannot meet it.",
+      "quantifiers": "The universal pair quantifier is over ordered distinct indices, so exchanging their order supplies the converse comparison failure.",
+      "scope_and_credit": "Theorem 1.1 credits the partial order on independence equivalence classes to Csikvári. Question 5.3 asks for arbitrarily large antichains, while Theorem 4.6 provides incomparable pairs.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "290fa9f3c0eed947b168abbcd3ffe8ee1e8d580770fa752223563d16a4e33318",
+  "repository": "lean4human/L4H-20261211-052908-7EC6-IndependencePolynomialAntichainsOfEqualOrderTrees",
+  "reviewer_operation": "site-review-U1BVD-ABJTZynUulseSfcyjs9V1wnlWIuRrYryTqsGY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question 5.3 is a standalone question on page 23. The clauses cover its positive requested size, common positive vertex count, tree hypotheses, polynomial evaluation, greatest real zeros, and both order failures for each distinct pair. Pages 2 and 3 supply the definitions and justify the representative formulation on independence equivalence classes. Figure 17 and Theorem 4.6 establish the size two case at infinitely many orders and leave the arbitrarily large family size as the question’s remaining scope.",
+  "source_digest": "635c75c9ce2fbe4dea9107c2419f70f6b5ed7a0a5c34bb772989e1cbb3668052",
+  "target_id": "proposition"
+}
